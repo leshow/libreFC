@@ -18,21 +18,21 @@ For USB boot, disconnect the battery and USB. Hold B (BOOTSEL), connect USB, the
 
 With USB-C at the top and the back facing you, J24 reads **CK (SWCLK), G (GND), IO (SWDIO)** from left to right. These 1.5 mm square pads on 2 mm centers sit directly under USB-C. Power the board separately when debugging.
 
-| Check | Two-sided 6_layer | Front-only 6_layer_single_sided |
+| Check | Two-sided 6_layer | Front-only, current layout |
 | --- | ---: | ---: |
 | Front / rear placements | 44 / 26 | 70 / 0 |
-| Vias, all 0.30 mm drill | 118 | 135 |
-| Routed segments | 668 | 585 |
-| Total trace length, excluding vias and zones | 726.80 mm | 707.30 mm |
-| C50 to U4 input | 2.38 mm | 2.40 mm |
-| C51 to U4 bypass | 1.92 mm | 1.37 mm |
-| C52 to U4 output | 1.92 mm | 2.01 mm |
+| Vias, all 0.30 mm drill | 118 | 141 |
+| Routed segments | 668 | 563 |
+| Total trace length, excluding vias and zones | 726.80 mm | 690.44 mm |
+| C50 to U4 input | 2.38 mm | 1.57 mm |
+| C51 to U4 bypass | 1.92 mm | 1.32 mm |
+| C52 to U4 output | 1.92 mm | 1.57 mm |
 | C37 to U21 pin 44 | 0.74 mm | 1.16 mm |
 | C38 to U21 pin 20 | 2.99 mm | 2.75 mm |
 | C57 to U21 pin 23 | 1.81 mm | 2.25 mm |
 | C30 to U21 pin 23 | 1.97 mm | 3.10 mm |
 
-Distances are pad center to pad center. C50, C51 and C52 connect directly to U4 on the front. C53 is 1.32 mm from the IMU VDDIO pin. C54 and C55 are 1.34 and 1.37 mm from VDD. The IMU uses a separate 3.3 V regulator.
+Distances are pad center to pad center. C50, C51 and C52 connect directly to U4 on the front. C53 is 1.45 mm from the IMU VDDIO pin. C54 and C55 are 1.34 and 1.37 mm from VDD. The IMU uses a separate 3.3 V regulator.
 
 The [RP2354A regulator layout](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf#page=413) has a layer 2 cutout beneath LX, paired ground vias for C26/C27 and a separate ground return for C29. C57 and C30 connect to pin 23 on the front. The crystal and both load capacitors also connect on the front.
 
@@ -42,7 +42,7 @@ The front-only board passes KiCad ERC, DRC, connectivity and schematic parity af
 
 ## Mechanical layout
 
-The board is 29.5 x 29.5 mm. Four 3.0 mm non-plated holes accept M2 grommets on the 25.5 x 25.5 mm [openBLS_ESC](https://github.com/leshow/openBLS_ESC) mounting pattern. The nearest edge is 0.50 mm from each hole. Check the grommets, wire clearance and USB plug access with the intended stack. The mounting centers match the ESC, but the edge pads have different positions and pitch. Wire them individually.
+The board is 29.5 x 29.5 mm. Four 3.0 mm non-plated holes accept M2 grommets on the 25.5 x 25.5 mm [openBLS_ESC](https://github.com/leshow/openBLS_ESC) mounting pattern. The nearest edge is 0.50 mm from each hole. Check the grommets, wire clearance and USB plug access with the intended stack. The BOOTSEL courtyard clears the 6 mm lower-right grommet circle by about 0.09 mm. The mounting centers match the ESC, but the edge pads have different positions and pitch. Wire them individually.
 
 USB-C marks the front of the airframe. The rear silk shows the IMU axes, battery polarity and SWD pinout. The green status LED (D2) is on the front between the RP2354A and the 5 V buck converter, above the IMU. In1.Cu, In2.Cu and In4.Cu are ground planes. In3.Cu carries signals with a ground pour around them. In1.Cu has a local cutout under the RP2354A switch node and inductor. In2.Cu provides a continuous ground reference there.
 
@@ -50,7 +50,7 @@ See [electrical checks before flight](#electrical-checks-before-flight) for powe
 
 ## Assembly exports
 
-**Regenerate both assembly packages before ordering.** The checked-in exports still include SW22, R24 and the old through-hole J24.
+The current exports use KiCad 10.0.8 CLI plots, drills, netlists and placement coordinates. The CSV files retain the assembler-specific part fields and JLCPCB rotation corrections from the previous export. Check U4 pin 1 and the vertical BOOTSEL switch in the assembly preview.
 
 Use the Gerbers, BOM and placement file from the same branch and export. The [initial quote](quotes/6_layer/) predates the RP2354A and inner signal routing. Use it for price comparison only. Check for six copper layers and the front battery markings in the Gerber viewer. USB impedance has not been verified against the production stackup.
 
@@ -99,13 +99,13 @@ The JLCPCB toolkit adds each symbol's hidden `FT Rotation Offset` to its automat
 | U2 | Front | -90 | 0 | 90 | Pin 1 lower left |
 | D1 | Front | 90 | 90 | 180 | Pin 1 lower right |
 | U3 | Front | 0 | 0 | 180 | Pin 1 lower right |
-| U4 | Front | 90 | 90 | 180 | Pin 1 lower right |
+| U4 | Front | 90 | 0 | 90 | Pin 1 lower left |
 
 View each side directly, with M1-M4 on the left on the front and on the right on the back. Check U5 pin 1 at lower left and X21 pin 1 at upper left. Verify J1's contact row, both locating posts and all four shell tabs line up with the pads, holes and slots. J1 has no position offset. Ask for a corrected assembly drawing if the preview disagrees with the numbered pads.
 
 ## Ordering from JLCPCB
 
-Use fresh exports from `6_layer_single_sided` for front-only assembly. The plated drill file should contain **135 holes at 0.30 mm** and no smaller drill.
+The plated drill file for front-only assembly should contain **141 holes at 0.30 mm** and no smaller drill.
 
 ### Order selections
 
@@ -114,7 +114,7 @@ Use fresh exports from `6_layer_single_sided` for front-only assembly. The plate
 | Board | FR-4, 6 layers, 1.6 mm, 1 design, 29.5 x 29.5 mm per board |
 | Copper and stackup | 1 oz outer and 0.5 oz inner copper. Select **No requirement** for [Layer Stackup](https://jlcpcb.com/impedance) and leave impedance control off. |
 | Mask, legend and finish | Green solder mask, white silkscreen and ENIG recommended for this prototype. Remove the order number if offered. |
-| Minimum via hole / diameter | **0.30 / 0.50 mm** minimum. All 135 vias have a 0.30 mm drill and either a 0.50 or 0.60 mm copper diameter. |
+| Minimum via hole / diameter | **0.30 / 0.50 mm** minimum. All 141 vias have a 0.30 mm drill and either a 0.50 or 0.60 mm copper diameter. |
 | Via Covering | **Epoxy-Filled & Capped**. The board has vias in solder pads. |
 | Castellated Holes | **Yes**, six half-holes on **two** edges. Leave full edge plating and gold fingers off. |
 | PCB review | Enable **Confirm Production File**. |
@@ -148,13 +148,15 @@ Omit J1 and its paste. Orient L21 dot toward R28. Keep panel tabs clear of caste
 
 ### Before approving production
 
-1. Confirm all 126 routing vias and nine thermal vias under U21 will be filled and capped. The [via fill map](openFC-via-fill.svg) is an optional reference. Check that the capped vias in solder pads are flat. See [via covering](https://jlcpcb.com/help/article/pcb-via-covering) and [castellated holes](https://jlcpcb.com/help/article/what-is-castellated-holes).
+1. Confirm all 132 routing vias and nine thermal vias under U21 will be filled and capped. The [via fill map](openFC-via-fill.svg) is an optional reference. Check that the capped vias in solder pads are flat. See [via covering](https://jlcpcb.com/help/article/pcb-via-covering) and [castellated holes](https://jlcpcb.com/help/article/what-is-castellated-holes).
 2. Each board should have twelve open 0.35 mm plated holes beside the castellations, four plated 0.60 mm J1 slots, and six castellations. J24 has no holes or paste openings. The two 0.65 mm J1 locating holes and four 3.0 mm mounting holes must stay non-plated.
-3. Review stock, substitutions and the front placement using the [placement checks](#placement-checks). Confirm L21 is the marked Abracon AOTA-B201610S3R3-101-T and J1 faces out over the edge. With USB-C at the top, R42 should sit vertically below R43 with a straight 0.20 mm trace between them. Check the order's confirmation deadlines.
+3. Review stock, substitutions and the front placement using the [placement checks](#placement-checks). Confirm L21 is the marked Abracon AOTA-B201610S3R3-101-T and J1 faces out over the edge. With USB-C at the top, R42 should sit vertically to the right of horizontal R43. Its upper pad connects to R43 and U5 pin 9. Check the order's confirmation deadlines.
 
 ## Power and interfaces
 
-The onboard LMR51430 stage uses the 100 kOhm and 13.7 kOhm feedback divider for approximately 4.98 V. [Source BEC](https://github.com/leshow/open_BEC/tree/de728fe1d4771594abf23029f5e286a594583926) and [TI layout example](https://www.ti.com/lit/ds/symlink/lmr51430.pdf).
+The onboard LMR51430 stage uses the 100 kOhm and 13.7 kOhm feedback divider for approximately 4.98 V. [Source BEC](https://github.com/leshow/open_BEC/tree/de728fe1d4771594abf23029f5e286a594583926) and [TI layout guidance](https://www.ti.com/lit/ds/symlink/lmr51430.pdf#page=21).
+
+C3 connects directly to U1 VIN on the front, 1.29 mm between pad centers. The front ground pour joins U1, C1-C3, C5-C6 and TP2. The battery feed from TP1 runs on the back. The switch node stays on the front between U1, C4 and L1. R1 and R3 sit beside FB, with the 5 V sense trace from C5 on In3.Cu and a ground via at R1.
 
 The [TPS2116](https://www.ti.com/lit/ds/symlink/tps2116.pdf#page=10) prioritizes the BEC on VIN1 when its voltage is above the R35/R36 threshold. USB VBUS on VIN2 powers SYS_IN when the BEC is absent. Its output feeds two regulators. U3 (TLV75533P) powers the digital 3.3 V rail, with C58 on its input and C43 on its output. U4 (MIC5319-3.3YD5-TR) powers the ICM-42688-P VDD, VDDIO and chip-select pull-up on a dedicated 3.3 V rail. Both the MCU and gyro receive power when only USB is connected. C53 decouples gyro pin 5 and C54/C55 decouple pin 8. [MIC5319 datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/500mA-uCap-Ultra-Low-Dropout-Regulator-with-High-PSRR-DS20005876B.pdf).
 

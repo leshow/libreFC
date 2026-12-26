@@ -15,14 +15,14 @@ L1,1,4.7uH,L_Changjiang_FTC303018D,,FTC303018D4R7MBCA,,smt,Inductor,C5832388,Cha
 L21,1,3.3u,AOTA-B201610,,AOTA-B201610S3R3-101-T,,smt,"Inductor, SMT, 3.3uH, 20%, Irms=2.1A, Isat=2.4A, DCR=115mR typ 140mR max, Polarity Marked, M2016",C42411119,Abracon,,180,
 Q1,1,DMG1012T-7,SOT-523,,DMG1012T-7,,smt,,C20512,Diodes Incorporated,,180,
 R1,1,13.7k,R_0402_1005Metric_NoSilk,,0402WGF1372TCE,,smt,Resistor,C25854,UNI-ROYAL,,,
-"R22, R24, R26, R40, R42",5,1k,R_0402_1005Metric_NoSilk,,0402WGF1001TCE,,smt,"Resistor, 1k, 1%, M1005, 62.5mW",C11702,UNI-ROYAL,SMD_2terminal_chip_molded,,
+"R22, R26, R40, R42",4,1k,R_0402_1005Metric_NoSilk,,0402WGF1001TCE,,smt,"Resistor, 1k, 1%, M1005, 62.5mW",C11702,UNI-ROYAL,SMD_2terminal_chip_molded,,
 R23,1,33,R_0402_1005Metric_NoSilk,,0402WGF330JTCE,,smt,"Resistor, 33R, 1%, M1005, 62.5mW",C25105,UNI-ROYAL,SMD_2terminal_chip_molded,,
 "R27, R28",2,27,R_0402_1005Metric_NoSilk,,RC0402FR-0727RL,,smt,"Resistor, Chip, 27R, M1005, 63mW, 1%",C138021,Yageo,SMD_2terminal_chip_molded,,
 "R3, R43, R44, R46",4,100k,R_0402_1005Metric_NoSilk,,0402WGF1003TCE,,smt,"Resistor, 100k, 1%, M1005, 62.5mW",C25741,UNI-ROYAL,SMD_2terminal_chip_molded,,
 "R31, R32, R33, R34",4,5.1k,R_0402_1005Metric_NoSilk,,RC0402FR-075K1L,,smt,,C105872,Yageo,SMD_2terminal_chip_molded,,
 R35,1,33k,R_0402_1005Metric_NoSilk,,RC0402FR-0733KL,,smt,,C138003,Yageo,SMD_2terminal_chip_molded,,
 "R36, R41, R45",3,10k,R_0402_1005Metric_NoSilk,,RC0402FR-0710KL,,smt,,C60490,Yageo,SMD_2terminal_chip_molded,,
-"SW21, SW22",2,434133025816,SW_Wurth_434133025816,,434133025816,,smt,"Tactile Pushbutton, SPST, N.O., 4.2x3.2x2.5mm",C5504987,Wurth Elektronik,,,DNU
+SW21,1,434133025816,SW_Wurth_434133025816,,434133025816,,smt,"Tactile Pushbutton, SPST, N.O., 4.2x3.2x2.5mm",C5504987,Wurth Elektronik,,,DNU
 U1,1,LMR51430YFDDCR,TSOT-23-6,,LMR51430YFDDCR,,smt,"4.5-V to 36-V, 3-A synchronous buck converter with 40-µA IQ, SOT-23-6",C5219261,Texas Instruments,,90,
 U2,1,TPS2116DRLR,SOT-583-8,,TPS2116DRLR,,smt,,C3235557,Texas Instruments,,-90,
 U21,1,RP2354A,QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_BoardVias,,RP2354A,,smt,"RP2354A MCU, Dual Cortex M33/Hazard3, 2 MB stacked flash, QFN-60",C41378174,Raspberry Pi,package/no_lead,-90,
