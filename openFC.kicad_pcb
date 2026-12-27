@@ -23072,7 +23072,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "openFC"
+	(gr_text "libreFC"
 		(at 113.95 96.32 0)
 		(layer "B.SilkS")
 		(uuid "8b2de63b-7c29-45a2-a4b5-3935b2f934ce")

@@ -1,12 +1,12 @@
-# openFC
+# libreFC
 
-openFC is a six-layer flight controller for a 2-3S quad, designed for Rust/Embassy and a custom Betaflight configuration. Rev 0.1 uses both outer layers and In3.Cu for routing. It has an RP2354A with 2 MB of integrated flash, an ICM-42688-P IMU, a 5 V buck converter and USB-C. Hardware and firmware still need bench validation.
+libreFC is a six-layer flight controller for a 2-3S quad, designed for Rust/Embassy and a custom Betaflight configuration. Rev 0.1 uses both outer layers and In3.Cu for routing. It has an RP2354A with 2 MB of integrated flash, an ICM-42688-P IMU, a 5 V buck converter and USB-C. Hardware and firmware still need bench validation.
 
-All 93 parts mount on the front. The back carries copper and silkscreen. This prototype uses the [openBEC](https://github.com/leshow/open_BEC) power stage and the RP2350 and ICM-42688-P reference designs.
+All 93 parts mount on the front. The back carries copper and silkscreen. This prototype uses the [openBEC](https://github.com/leshow/openBEC) power stage and the RP2350 and ICM-42688-P reference designs.
 
 | Front, component side | Back, wiring labels |
 | :---: | :---: |
-| [![Front with USB-C at the top, analog OSD below the IMU and Omron BOOTSEL on the right](docs/openFC-rev-0.1.png)](docs/openFC-rev-0.1.png) | [![Back with VIDEO and RX wiring labels](docs/openFC-rev-0.1-back.png)](docs/openFC-rev-0.1-back.png) |
+| [![Front with USB-C at the top, analog OSD below the IMU and Omron BOOTSEL on the right](docs/openFC-rev-0.1.png)](docs/openFC-rev-0.1.png) | [![Back with libreFC, Rev 0.1, IMU axes and wiring labels](docs/openFC-rev-0.1-back.png)](docs/openFC-rev-0.1-back.png) |
 
 With USB-C at the top and the button facing you, the upper right-edge power pad is **− (TP2, GND)** and the lower one is **+ (TP1, BAT)**. The same pads are on the left when viewed from the back. Check polarity before connecting a pack.
 
@@ -50,9 +50,9 @@ The front-only board passes KiCad ERC, DRC, connectivity and schematic parity af
 
 ## Mechanical layout
 
-The board is 29.5 x 29.5 mm. Four 3.0 mm non-plated holes accept M2 grommets on the 25.5 x 25.5 mm [openBLS_ESC](https://github.com/leshow/openBLS_ESC) mounting pattern. The nearest edge is 0.50 mm from each hole. Check the grommets, wire clearance and USB plug access with the intended stack. The BOOTSEL courtyard clears the 6 mm lower-right grommet circle by about 0.33 mm. The mounting centers match the ESC, but the edge pads have different positions and pitch. Wire them individually.
+The board is 29.5 x 29.5 mm. Four 3.0 mm non-plated holes accept M2 grommets on the 25.5 x 25.5 mm [libreESC](https://github.com/leshow/libreESC) mounting pattern. The nearest edge is 0.50 mm from each hole. Check the grommets, wire clearance and USB plug access with the intended stack. The BOOTSEL courtyard clears the 6 mm lower-right grommet circle by about 0.33 mm. The mounting centers match the ESC, but the edge pads have different positions and pitch. Wire them individually.
 
-USB-C marks the front of the airframe. The rear silk shows the IMU axes, battery polarity and SWD pinout. The green status LED (D2) is on the front between the RP2354A and the 5 V buck converter, above the IMU. In1.Cu, In2.Cu and In4.Cu are ground planes. In3.Cu carries signals with a ground pour around them. In1.Cu has a local cutout under the RP2354A switch node and inductor. In2.Cu provides a continuous ground reference there.
+USB-C marks the front of the airframe. The back silkscreen shows libreFC, Rev 0.1, the IMU axes, battery polarity and the SWD pinout. The green status LED (D2) is on the front between the RP2354A and the 5 V buck converter, above the IMU. In1.Cu, In2.Cu and In4.Cu are ground planes. In3.Cu carries signals with a ground pour around them. In1.Cu has a local cutout under the RP2354A switch node and inductor. In2.Cu provides a continuous ground reference there.
 
 See [electrical checks before flight](#electrical-checks-before-flight) for power and sensor tests.
 
@@ -170,7 +170,7 @@ Omit J1 and its paste. Orient L21 dot toward R28. Keep panel tabs clear of caste
 
 ## Power and interfaces
 
-The onboard LMR51430 stage uses the 100 kOhm and 13.7 kOhm feedback divider for approximately 4.98 V. [Source BEC](https://github.com/leshow/open_BEC/tree/de728fe1d4771594abf23029f5e286a594583926) and [TI layout guidance](https://www.ti.com/lit/ds/symlink/lmr51430.pdf#page=21).
+The onboard LMR51430 stage uses the 100 kOhm and 13.7 kOhm feedback divider for approximately 4.98 V. [Source BEC](https://github.com/leshow/openBEC/tree/de728fe1d4771594abf23029f5e286a594583926) and [TI layout guidance](https://www.ti.com/lit/ds/symlink/lmr51430.pdf#page=21).
 
 C3 connects directly to U1 VIN on the front, 1.28 mm between pad centers. The front ground pour joins U1, C1-C3, C5 and TP2. The battery feed from TP1 runs on the back. The switch node stays on the front between U1, C4 and L1. R1 and R3 sit beside FB, with the 5 V sense trace from C5 on In3.Cu and a ground via at R1.
 
@@ -226,7 +226,7 @@ C22 remains on the local 3.3 V supply.
 
 [Betaflight b20a53c](https://github.com/betaflight/betaflight/tree/b20a53c11c3b5c22c59138655d10daf1a9e3990d) includes the [PAL and NTSC PIO driver](https://github.com/betaflight/betaflight/blob/b20a53c11c3b5c22c59138655d10daf1a9e3990d/src/platform/PICO/osd/osd_tx.pio). The settings below go in three local target files under `configs/OPENFC_RP2354A/`. The build needs no extra command-line OSD flags or Betaflight source changes.
 
-**Bench only.** This target compiled and linked with Arm GNU 13.3.1. It has not been flown or tested on hardware. The board pads M1 through M4 are GP10 through GP13 in order. The example maps Betaflight Quad X motor numbers for the openBLS_ESC with its RC pads on the left and M1-M4 wired to RC1-RC4 respectively. Remove propellers before testing. Verify motor order, gyro alignment, receiver failsafe and battery calibration before use.
+**Bench only.** This target compiled and linked with Arm GNU 13.3.1. It has not been flown or tested on hardware. The board pads M1 through M4 are GP10 through GP13 in order. The example maps Betaflight Quad X motor numbers for the libreESC with its RC pads on the left and M1-M4 wired to RC1-RC4 respectively. Remove propellers before testing. Verify motor order, gyro alignment, receiver failsafe and battery calibration before use.
 
 #### `config.h`
 
