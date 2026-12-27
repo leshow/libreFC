@@ -6,15 +6,15 @@ All 93 parts mount on the front. The back carries copper and silkscreen. This pr
 
 | Front, component side | Back, wiring labels |
 | :---: | :---: |
-| [![Front with USB-C at the top, analog OSD below the IMU and Omron BOOTSEL on the right](docs/openFC-rev-0.1.png)](docs/openFC-rev-0.1.png) | [![Back with CAM and VID pads above the RX and VTX labels](docs/openFC-rev-0.1-back.png)](docs/openFC-rev-0.1-back.png) |
+| [![Front with USB-C at the top, analog OSD below the IMU and Omron BOOTSEL on the right](docs/openFC-rev-0.1.png)](docs/openFC-rev-0.1.png) | [![Back with VIDEO and RX wiring labels](docs/openFC-rev-0.1-back.png)](docs/openFC-rev-0.1-back.png) |
 
 With USB-C at the top and the button facing you, the upper right-edge power pad is **− (TP2, GND)** and the lower one is **+ (TP1, BAT)**. The same pads are on the left when viewed from the back. Check polarity before connecting a pack.
 
 ## Front assembly review
 
-With USB-C at the top, the **three bottom-right VTX pads** are 5V (TP11, battery-powered BEC), G (TP12) and CTRL (TP13, GP28). The four pads to their left are for the receiver. The two 5 V feeds must stay separate. The back silkscreen boxes identify the RX and VTX groups. The front has individual pad labels. Solder the receiver, VTX power and control wires on the front.
+With USB-C at the top, solder the wires along the bottom edge on the front. The vertical line separates the receiver (`5V G TX RX`) from the video group (`5V CAM G VID CTRL`). The back shows both groups in the order seen from that side. Keep the two 5 V feeds separate.
 
-On the back, connect camera video to **CAM (TP14)** and the external VTX video input to **VID (TP15)**. Run a ground return with each video wire. CTRL is for transmitter control only. See [Betaflight](#betaflight) for the analog OSD build.
+Connect camera video to **CAM (TP14)** and the external VTX video input to **VID (TP15)**. Run a ground return with each video wire. The **G (TP12)** pad between CAM and VID is their shared ground. **CTRL (TP13)** is optional. Leave it open for video and [Betaflight OSD](#betaflight) alone.
 
 For USB boot, disconnect the battery and USB. Hold B (BOOTSEL), connect USB, then release B. The battery can keep the MCU running when USB is unplugged.
 
@@ -24,8 +24,8 @@ With USB-C at the top and the back facing you, J24 reads **CK (SWCLK), G (GND), 
 | --- | ---: | ---: |
 | Front / rear placements | 44 / 26 | 93 / 0 |
 | Vias, all 0.30 mm drill | 118 | 167 |
-| Routed segments | 668 | 752 |
-| Total trace length, excluding vias and zones | 726.80 mm | 859.76 mm |
+| Routed segments | 668 | 767 |
+| Total trace length, excluding vias and zones | 726.80 mm | 879.86 mm |
 | C50 to U4 input | 2.38 mm | 1.57 mm |
 | C51 to U4 bypass | 1.92 mm | 1.32 mm |
 | C52 to U4 output | 1.92 mm | 1.57 mm |
@@ -52,7 +52,7 @@ See [electrical checks before flight](#electrical-checks-before-flight) for powe
 
 ## Assembly exports
 
-**The checked-in assembly exports predate the OSD and Omron switch. Regenerate them before ordering.** Check SW21, U6 pin 1 and the opposite cathode orientations of D3 and D4 in the assembly preview.
+Both assembly exports include the analog OSD, Omron BOOTSEL switch and grouped video pads. Check SW21, U6-U8 pin 1 and the opposite cathode orientations of D3 and D4 in the assembly preview.
 
 Use the Gerbers, BOM and placement file from the same branch and export. The [initial quote](quotes/6_layer/) predates the RP2354A and inner signal routing. Use it for price comparison only. Check for six copper layers and the front battery markings in the Gerber viewer. USB impedance has not been verified against the production stackup.
 
@@ -60,8 +60,8 @@ Use the same KiCad project for both assemblers. After a schematic edit, update t
 
 | Assembler | Plugin and output | What to check |
 | --- | --- | --- |
-| JLCPCB | Fabrication Toolkit writes to [production/](production/). Enable automatic translation, zone refill and DNP exclusion. | After regeneration, upload `openFC.zip`, `bom.csv` and `positions.csv`. Check 37 distinct LCSC codes. The designator list includes bare board features. |
-| PCBWay | Upload the regenerated `openFC-PCBWay-gerber.zip`, `openFC-PCBWay-bom.csv` and `openFC-PCBWay-positions.csv` from [production_pcbway/](production_pcbway/). | Check the manufacturer and MPN columns. The plugin uses KiCad rotations directly. Ignore the `FT Rotation Offset` column in the BOM. |
+| JLCPCB | Fabrication Toolkit writes to [production/](production/). Enable automatic translation, zone refill and DNP exclusion. | Upload `openFC.zip`, `bom.csv` and `positions.csv`. Check 37 distinct LCSC codes. The designator list includes bare board features. |
+| PCBWay | Upload `openFC-PCBWay-gerber.zip`, `openFC-PCBWay-bom.csv` and `openFC-PCBWay-positions.csv` from [production_pcbway/](production_pcbway/). | Check the manufacturer and MPN columns. The plugin uses KiCad rotations directly. Ignore the `FT Rotation Offset` column in the BOM. |
 
 The PCBWay plugin writes new exports to `pcbway_production/<timestamp>/`. After checking a new export, move its four files together into `production_pcbway/` and replace the `openFC.kicad_pcb_` filename prefix with `openFC-PCBWay-`. In the Gerber viewer, treat `openFC-User_Comments.gbr` as reference only. Its four 6 mm circles show mounting clearances. The actual mounting holes are 3 mm NPTH.
 
@@ -75,7 +75,7 @@ If a part is unavailable, these are optional cart substitutions. Use the same pa
 
 | References | BOM | Alternative | Specification |
 | --- | --- | --- | --- |
-| R22, R26, R40, R42 | [C11702](https://jlcpcb.com/partdetail/C11702) | C2935237 | 1 kOhm, 0402, 1% |
+| R22, R26, R40, R42, R49, R50, R55 | [C11702](https://jlcpcb.com/partdetail/C11702) | C2935237 | 1 kOhm, 0402, 1% |
 | R23 | [C25105](https://jlcpcb.com/partdetail/25848-0402WGF330JTCE/C25105) | C2935238 | 33 ohm, 0402, 1% |
 | D2 | C125094 (green) | [C94869 (red)](https://jlcpcb.com/partdetail/LTST-C190KRKT/C94869) | Lite-On LTST-C190KRKT, 0603 |
 
@@ -83,9 +83,9 @@ For the red LED, keep R40 at 1 kOhm and verify the cathode lands on pad 1 in the
 
 Fit C5 with [C883598](https://jlcpcb.com/partdetail/948963-GRM31CR61A107MEA8L/C883598) (Murata GRM31CR61A107MEA8L, 100 uF, 10 V, X5R, 1206) on the regulated 5 V output. Keep C1 and C2 at 4.7 uF, 50 V on VBAT.
 
-Use C307331 (100 nF, 50 V, X7R, 0402) for all 16 positions, including C3 and C4 in the BEC. Fit R3, R43, R44 and R46 with C25741 (100 kOhm, 1%, 0402).
+Use C307331 (100 nF, 50 V, X7R, 0402) for all 20 positions, including C3 and C4 in the BEC. Fit R3, R43, R44, R46, R56 and R59 with C25741 (100 kOhm, 1%, 0402).
 
-Fit C40, C41, C42 and C55 with C2997286 (Murata GRM155Z71A225KE01D, 2.2 uF, 10 V, X7R, 10%, 0402). Keep C54 at 100 nF and C53 at 10 nF. These match [TDK’s bypass capacitor table](https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf#page=22).
+Fit C40, C41, C42, C55 and C64 with C2997286 (Murata GRM155Z71A225KE01D, 2.2 uF, 10 V, X7R, 10%, 0402). Keep C54 at 100 nF and C53 at 10 nF. These match [TDK’s bypass capacitor table](https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf#page=22).
 
 Check that C82453 is fitted at exactly six locations per board (C26, C27, C29, C43, C57 and C58). The toolkit splits these across two footprint names. If the cart combines the rows, check each reference appears once.
 
@@ -104,6 +104,12 @@ The JLCPCB toolkit adds each symbol's hidden `FT Rotation Offset` to its automat
 | D1 | Front | 90 | 90 | 180 | Pin 1 lower right |
 | U3 | Front | 0 | 0 | 180 | Pin 1 lower right |
 | U4 | Front | 90 | 0 | 90 | Pin 1 lower left |
+| U6 | Front | 0 | 0 | 0 | Pin 1 upper left |
+| U7 | Front | 0 | 90 | -90 | Pin 1 upper right |
+| U8 | Front | 0 | 0 | 0 | Pin 1 upper left |
+| D3 | Front | 0 | 90 | 90 | Cathode at bottom |
+| D4 | Front | 0 | 270 | -90 | Cathode at top |
+| SW21 | Front | 0 | 0 | 0 | Terminals left and right |
 
 View each side directly, with M1-M4 on the left on the front and on the right on the back. Check U5 pin 1 at lower left and X21 pin 1 at upper left. Verify J1's contact row, both locating posts and all four shell tabs line up with the pads, holes and slots. J1 has no position offset. Ask for a corrected assembly drawing if the preview disagrees with the numbered pads.
 
@@ -152,7 +158,7 @@ Omit J1 and its paste. Orient L21 dot toward R28. Keep panel tabs clear of caste
 
 ### Before approving production
 
-1. Confirm all 158 routing vias and nine thermal vias under U21 will be filled and capped. The old via fill map predates the OSD layout. Check that the capped vias in solder pads are flat. See [via covering](https://jlcpcb.com/help/article/pcb-via-covering) and [castellated holes](https://jlcpcb.com/help/article/what-is-castellated-holes).
+1. Confirm all 158 routing vias and nine thermal vias under U21 will be filled and capped. See the [via fill map](openFC-via-fill.svg). Check that the capped vias in solder pads are flat. See [via covering](https://jlcpcb.com/help/article/pcb-via-covering) and [castellated holes](https://jlcpcb.com/help/article/what-is-castellated-holes).
 2. Each board should have twelve open 0.35 mm plated holes beside the castellations, four plated 0.60 mm J1 slots, and six castellations. J24 has no holes or paste openings. The two 0.65 mm J1 locating holes and four 3.0 mm mounting holes must stay non-plated.
 3. Review stock, substitutions and the front placement using the [placement checks](#placement-checks). Confirm L21 is the marked Abracon AOTA-B201610S3R3-101-T and J1 faces out over the edge. With USB-C at the top, R42 and R43 lie horizontally, with R42 below and to the right of R43. Its left pad connects to R43 and U5 pin 9. Check the order's confirmation deadlines.
 
@@ -168,11 +174,11 @@ On the RP2354A core supply, C27 is the regulator output capacitor. C57 adds 4.7 
 
 Connect TP1 (+) to 2S or 3S pack positive and TP2 (−) to the common ESC and battery ground. Connect motor signals M1 through M4 to RC1 through RC4 on the ESC.
 
-With USB-C at the top and the button facing you, the lower pads read `5V G TX1 RX1` for the receiver and `5V G CTRL` for the VTX. Both `G` pads are ground. The two 5 V pads have different power sources. Do not bridge them.
+Use a 5 V receiver with 3.3 V UART signals. Wire TX (GP4, UART1 TX) to receiver RX and RX (GP5, UART1 RX) to receiver TX. The receiver 5V pad (TP7) uses the TPS2116 output (SYS_IN), so either USB or the battery can power the receiver.
 
-Use a 5 V receiver with 3.3 V UART signals. Wire TX1 (GP4, UART1 TX) to receiver RX and RX1 (GP5, UART1 RX) to receiver TX. The receiver 5V pad (TP7) uses the TPS2116 output (SYS_IN), so either USB or the battery can power the receiver.
+The video 5V pad (TP11) uses the battery-powered BEC output. Both G pads share ground. Do not bridge the two 5 V pads. Confirm the video devices' supply ratings before connecting power. Connecting the camera directly to the VTX bypasses the overlay.
 
-The VTX 5V pad (TP11) uses the battery-powered BEC output. The VTX CTRL pad (TP13) connects to GP28 (UART0 TX) for single-wire control on compatible analog transmitters. GP28 is an ADC-capable pin connected directly to TP13. Leave CTRL disconnected if the VTX pulls it up to 5 V or drives it while the MCU is unpowered. Use level translation or isolation in those cases. For the OSD, route video through CAM and VID. Connecting the camera directly to the external VTX bypasses the overlay. Confirm the video devices' supply ratings before connecting the 5 V rail.
+For remote channel or power changes, connect a compatible VTX's SmartAudio or Tramp wire to CTRL (TP13). This pad connects directly to GP28 (UART0 TX). Leave CTRL disconnected if the VTX pulls it up to 5 V or drives it while the MCU is unpowered. Use level translation or isolation in those cases.
 
 ### Battery voltage measurement
 
@@ -314,7 +320,7 @@ set vcd_video_system = AUTO
 save
 ```
 
-Check camera passthrough first, then verify overlay position and sync lock with PAL and NTSC cameras. GP28 VTX control is independent of the overlay.
+Check camera passthrough first, then verify overlay position and sync lock with PAL and NTSC cameras. The target above leaves GP28 unassigned. For optional VTX control, assign GP28 to a compatible serial port, select SmartAudio or IRC Tramp in Ports and load the transmitter's [VTX table](https://betaflight.com/docs/wiki/guides/current/VTX).
 
 ### Gyro setup
 
@@ -335,7 +341,7 @@ Open the board in KiCad and press `Alt+3` to see the assembled board. Keep [3dmo
 
 U21 uses a [local RP2350A footprint](openFC.pretty/QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_BoardVias.kicad_mod) derived from KiCad's `QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_ThermalVias`. The land pattern, mask and paste apertures are unchanged. Nine 0.30 mm GND vias on the PCB connect the two faces of pad 61 in place of the footprint's drilled pads. Move the **U21 and thermal vias** group together. The footprint alone does not include the vias.
 
-The three `_NoSilk` footprints in `openFC.pretty` are copies of KiCad's 0402 capacitor, 0402 resistor and 1.5 mm square test pad with the decorative outlines removed. Their pad geometry is unchanged. The originals are from the [KiCad libraries](https://www.kicad.org/libraries/license/) under CC BY-SA 4.0 with the KiCad exception. After a footprint refresh, check the exported legend for 1.0 mm text height, 0.15 mm minimum strokes and 0.15 mm clearance to exposed pads.
+The three `_NoSilk` footprints in `openFC.pretty` are copies of KiCad's 0402 capacitor, 0402 resistor and 1.5 mm square test pad with the decorative outlines removed. The test pad uses a 0.25 mm courtyard margin to fit the bottom row. All three footprints retain the original pad geometry. The originals are from the [KiCad libraries](https://www.kicad.org/libraries/license/) under CC BY-SA 4.0 with the KiCad exception. After a footprint refresh, check the exported legend for 1.0 mm text height, 0.15 mm minimum strokes and 0.15 mm clearance to exposed pads.
 
 Fitted symbols carry Manufacturer, MPN, and LCSC fields for BOM export. The RP2354A is C41378174, the ICM-42688-P is C1850418, and its MIC5319 regulator is C145388. [Raspberry Pi reference files](https://pip.raspberrypi.com/categories/1214-rp2350) and [TDK sensor documentation](https://www.invensense.tdk.com/en-us/products/6-axis/icm-42688-p).
 
