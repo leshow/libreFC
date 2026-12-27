@@ -12,9 +12,15 @@ With USB-C at the top and the button facing you, the upper right-edge power pad 
 
 ## Front assembly review
 
-With USB-C at the top, solder the wires along the bottom edge on the front. The vertical line separates the receiver (`5V G TX RX`) from the video group (`5V CAM G VID CTRL`). The back shows both groups in the order seen from that side. Keep the two 5 V feeds separate.
+With USB-C at the top, solder the wires along the bottom edge on the front. The vertical line separates the receiver (`5V G TX1 RX1`) from the video group (`5V VI G VO TX0`). The back shows both groups in the order seen from that side. Keep the two 5 V feeds separate.
 
-Connect camera video to **CAM (TP14)** and the external VTX video input to **VID (TP15)**. Run a ground return with each video wire. The **G (TP12)** pad between CAM and VID is their shared ground. **CTRL (TP13)** is optional. Leave it open for video and [Betaflight OSD](#betaflight) alone.
+Wire video in this direction for the [Betaflight OSD](#betaflight).
+
+```text
+Camera video out -> VI (TP14) -> onboard OSD -> VO (TP15) -> VTX video in
+```
+
+VI and VO carry video only. For a 5 V camera and 5 V VTX, share the video group's **5V (TP11)** and **G (TP12)** pads. Run a ground return with each video wire. **TX0 (TP13)** is optional for SmartAudio or Tramp.
 
 For USB boot, disconnect the battery and USB. Hold B (BOOTSEL), connect USB, then release B. The battery can keep the MCU running when USB is unplugged.
 
@@ -174,11 +180,11 @@ On the RP2354A core supply, C27 is the regulator output capacitor. C57 adds 4.7 
 
 Connect TP1 (+) to 2S or 3S pack positive and TP2 (−) to the common ESC and battery ground. Connect motor signals M1 through M4 to RC1 through RC4 on the ESC.
 
-Use a 5 V receiver with 3.3 V UART signals. Wire TX (GP4, UART1 TX) to receiver RX and RX (GP5, UART1 RX) to receiver TX. The receiver 5V pad (TP7) uses the TPS2116 output (SYS_IN), so either USB or the battery can power the receiver.
+Use a 5 V receiver with 3.3 V UART signals. Wire TX1 (GP4, UART1 TX) to receiver RX and RX1 (GP5, UART1 RX) to receiver TX. The receiver 5V pad (TP7) uses the TPS2116 output (SYS_IN), so either USB or the battery can power the receiver.
 
 The video 5V pad (TP11) uses the battery-powered BEC output. Both G pads share ground. Do not bridge the two 5 V pads. Confirm the video devices' supply ratings before connecting power. Connecting the camera directly to the VTX bypasses the overlay.
 
-For remote channel or power changes, connect a compatible VTX's SmartAudio or Tramp wire to CTRL (TP13). This pad connects directly to GP28 (UART0 TX). Leave CTRL disconnected if the VTX pulls it up to 5 V or drives it while the MCU is unpowered. Use level translation or isolation in those cases.
+For remote channel or power changes, connect a compatible VTX's SmartAudio or Tramp wire to TX0 (TP13). This pad connects directly to GP28 (UART0 TX). Leave TX0 disconnected if the VTX pulls it up to 5 V or drives it while the MCU is unpowered. Use level translation or isolation in those cases.
 
 ### Battery voltage measurement
 
@@ -320,7 +326,7 @@ set vcd_video_system = AUTO
 save
 ```
 
-Check camera passthrough first, then verify overlay position and sync lock with PAL and NTSC cameras. The target above leaves GP28 unassigned. For optional VTX control, assign GP28 to a compatible serial port, select SmartAudio or IRC Tramp in Ports and load the transmitter's [VTX table](https://betaflight.com/docs/wiki/guides/current/VTX).
+Check camera passthrough first, then verify overlay position and sync lock with PAL and NTSC cameras. The TX0 label identifies the UART0 TX function of GP28. The target above leaves GP28 unassigned. For optional VTX control, assign GP28 to a compatible serial port, select SmartAudio or IRC Tramp in Ports and load the transmitter's [VTX table](https://betaflight.com/docs/wiki/guides/current/VTX).
 
 ### Gyro setup
 
