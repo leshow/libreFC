@@ -6,7 +6,7 @@ All 69 parts mount on the front. The back carries copper and silkscreen. This pr
 
 | Front, component side | Back, wiring labels |
 | :---: | :---: |
-| [![Front with libreFC, Rev 0.1 and IMU axes beside BOOTSEL](docs/openFC-rev-0.1.png)](docs/openFC-rev-0.1.png) | [![Back with GND and BAT on the left, RX and VTX groups below](docs/openFC-rev-0.1-back.png)](docs/openFC-rev-0.1-back.png) |
+| [![Front with libreFC, v0.1 and IMU axes beside Omron BOOTSEL](docs/openFC-rev-0.1.png)](docs/openFC-rev-0.1.png) | [![Back with GND and BAT on the left, RX and VTX groups below](docs/openFC-rev-0.1-back.png)](docs/openFC-rev-0.1-back.png) |
 
 With USB-C at the top and the button facing you, the upper right-edge power pad is **− (TP2, GND)** and the lower one is **+ (TP1, BAT)**. The same pads are on the left when viewed from the back. Check polarity before connecting a pack.
 
@@ -22,8 +22,8 @@ With USB-C at the top and the back facing you, J24 reads **CK (SWCLK), G (GND), 
 | --- | ---: | ---: |
 | Front / rear placements | 44 / 26 | 69 / 0 |
 | Vias, all 0.30 mm drill | 118 | 140 |
-| Routed segments | 668 | 562 |
-| Total trace length, excluding vias and zones | 726.80 mm | 677.38 mm |
+| Routed segments | 668 | 566 |
+| Total trace length, excluding vias and zones | 726.80 mm | 680.04 mm |
 | C50 to U4 input | 2.38 mm | 1.57 mm |
 | C51 to U4 bypass | 1.92 mm | 1.32 mm |
 | C52 to U4 output | 1.92 mm | 1.57 mm |
@@ -42,15 +42,15 @@ The front-only board passes KiCad ERC, DRC, connectivity and schematic parity af
 
 ## Mechanical layout
 
-The board is 29.5 x 29.5 mm. Four 3.0 mm non-plated holes accept M2 grommets on the 25.5 x 25.5 mm [libreESC](https://github.com/leshow/libreESC) mounting pattern. The nearest edge is 0.50 mm from each hole. Check the grommets, wire clearance and USB plug access with the intended stack. The BOOTSEL courtyard clears the 6 mm lower-right grommet circle by about 0.09 mm. The mounting centers match the ESC, but the edge pads have different positions and pitch. Wire them individually.
+The board is 29.5 x 29.5 mm. Four 3.0 mm non-plated holes accept M2 grommets on the 25.5 x 25.5 mm [libreESC](https://github.com/leshow/libreESC) mounting pattern. The nearest edge is 0.50 mm from each hole. Check the grommets, wire clearance and USB plug access with the intended stack. The BOOTSEL courtyard clears the 6 mm lower-right grommet circle by about 0.35 mm. The mounting centers match the ESC, but the edge pads have different positions and pitch. Wire them individually.
 
-USB-C marks the front of the airframe. The front silkscreen shows libreFC, Rev 0.1 and the IMU axes between the crystal and BOOTSEL. The back shows battery polarity and the SWD pinout. The green status LED (D2) is on the front between the RP2354A and the 5 V buck converter, above the IMU. In1.Cu, In2.Cu and In4.Cu are ground planes. In3.Cu carries signals with a ground pour around them. In1.Cu has a local cutout under the RP2354A switch node and inductor. In2.Cu provides a continuous ground reference there.
+USB-C marks the front of the airframe. The front silkscreen shows libreFC, v0.1 and the IMU axes between the crystal and BOOTSEL. The back shows battery polarity and the SWD pinout. The green status LED (D2) is on the front between the RP2354A and the 5 V buck converter, above the IMU. In1.Cu, In2.Cu and In4.Cu are ground planes. In3.Cu carries signals with a ground pour around them. In1.Cu has a local cutout under the RP2354A switch node and inductor. In2.Cu provides a continuous ground reference there.
 
 See [electrical checks before flight](#electrical-checks-before-flight) for power and sensor tests.
 
 ## Assembly exports
 
-The current exports use KiCad 10.0.8 CLI plots, drills, netlists and placement coordinates. The CSV files retain the assembler-specific part fields and JLCPCB rotation corrections from the previous export. Check U4 pin 1 and the vertical BOOTSEL switch in the assembly preview.
+Both assembly packages were generated from the refilled board in KiCad 10.0.8. Check U4 pin 1 and the horizontal BOOTSEL switch in the assembly preview. Fit SW21 with the [Omron B3U-1000P](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf#page=2) (C231329), the top-actuated version without a boss or ground terminal.
 
 Use the Gerbers, BOM and placement file from the same branch and export. The [initial quote](quotes/6_layer/) predates the RP2354A and inner signal routing. Use it for price comparison only. Check for six copper layers and the front battery markings in the Gerber viewer. USB impedance has not been verified against the production stackup.
 
@@ -102,6 +102,7 @@ The JLCPCB toolkit adds each symbol's hidden `FT Rotation Offset` to its automat
 | D1 | Front | 90 | 90 | 180 | Pin 1 lower right |
 | U3 | Front | 0 | 0 | 180 | Pin 1 lower right |
 | U4 | Front | 90 | 0 | 90 | Pin 1 lower left |
+| SW21 | Front | 0 | 0 | 0 | Terminals left and right |
 
 View each side directly, with M1-M4 on the left on the front and on the right on the back. Check U5 pin 1 at lower left and X21 pin 1 at upper left. Verify J1's contact row, both locating posts and all four shell tabs line up with the pads, holes and slots. J1 has no position offset. Ask for a corrected assembly drawing if the preview disagrees with the numbered pads.
 
