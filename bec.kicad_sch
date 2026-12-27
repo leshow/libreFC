@@ -1674,12 +1674,6 @@
 		(uuid "65e69ec4-88e2-486f-b31c-f3427dec084e")
 	)
 	(junction
-		(at 172.72 113.03)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "79ced1b0-7641-4cb0-9488-1266275a6ed8")
-	)
-	(junction
 		(at 130.81 93.98)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1690,12 +1684,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "92633db7-e544-4fac-a968-0f7fef4af8aa")
-	)
-	(junction
-		(at 189.23 78.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a3f35b07-a36d-473b-92bc-5418e2c0b821")
 	)
 	(junction
 		(at 62.23 107.95)
@@ -1742,16 +1730,6 @@
 			(type default)
 		)
 		(uuid "0367dd09-c4d1-4a86-9cb0-66b409b23e3a")
-	)
-	(wire
-		(pts
-			(xy 189.23 86.36) (xy 189.23 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06295220-6320-4cff-8d51-b1d7479ff104")
 	)
 	(wire
 		(pts
@@ -1805,16 +1783,6 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 93.98) (xy 189.23 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1a9ef100-3ef0-4d01-b665-4e2ef73ef373")
-	)
-	(wire
-		(pts
 			(xy 30.48 85.09) (xy 44.45 85.09)
 		)
 		(stroke
@@ -1822,16 +1790,6 @@
 			(type default)
 		)
 		(uuid "1c740aef-a98e-4772-a8e8-5e0a8ffba3a7")
-	)
-	(wire
-		(pts
-			(xy 189.23 113.03) (xy 172.72 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1da30313-debc-44e2-a3c6-58e03e0e447a")
 	)
 	(wire
 		(pts
@@ -2005,16 +1963,6 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 78.74) (xy 172.72 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "67a3c278-7839-4856-bcdb-ebf807f67982")
-	)
-	(wire
-		(pts
 			(xy 130.81 91.44) (xy 139.7 91.44)
 		)
 		(stroke
@@ -2155,7 +2103,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 78.74) (xy 200.66 78.74)
+			(xy 172.72 78.74) (xy 200.66 78.74)
 		)
 		(stroke
 			(width 0)
@@ -2444,28 +2392,27 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "38bc46b0-6d83-4c91-88db-6d979a08a978")
 		(property "Reference" "C1"
-			(at 66.04 97.7899 0)
+			(at 58.42 97.7899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "4.7uF 50V"
-			(at 66.04 100.3299 0)
+			(at 58.42 100.3299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
@@ -2765,7 +2712,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 25V"
+		(property "Value" "100uF 10V"
 			(at 176.53 91.4399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2776,7 +2723,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 173.6852 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -2798,7 +2745,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "100uF 10V X5R +/-20% 1206 MLCC"
 			(at 172.72 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2809,7 +2756,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C45783"
+		(property "LCSC" "C883598"
 			(at 172.72 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2820,7 +2767,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "Murata"
 			(at 172.72 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2831,7 +2778,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A226MAQNNNE"
+		(property "MPN" "GRM31CR61A107MEA8L"
 			(at 172.72 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -3154,121 +3101,6 @@
 			(project "openFC"
 				(path "/b6e5cb49-34e4-42dd-add7-dd6884192c8d/70ece156-644f-4f16-936d-0b6f22bbde18"
 					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 189.23 90.17 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "881e94dc-732d-4f2d-85a1-f377f81f31c9")
-		(property "Reference" "C6"
-			(at 193.04 88.8999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "22uF 25V"
-			(at 193.04 91.4399 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 190.1952 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 189.23 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 189.23 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C45783"
-			(at 189.23 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 189.23 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CL21A226MAQNNNE"
-			(at 189.23 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "82694a14-d12b-4240-9557-5b2d63e1b878")
-		)
-		(pin "2"
-			(uuid "9751209a-6355-4f4d-8688-97936b941b1c")
-		)
-		(instances
-			(project "openFC"
-				(path "/b6e5cb49-34e4-42dd-add7-dd6884192c8d/70ece156-644f-4f16-936d-0b6f22bbde18"
-					(reference "C6")
 					(unit 1)
 				)
 			)

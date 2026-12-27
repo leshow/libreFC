@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="780" viewBox="0 0 1160 780" role="img" aria-labelledby="title desc">
   <title id="title">openFC 6-layer via fill instructions</title>
-  <desc id="desc">Top view. Epoxy-fill, planarize and copper-cap all 141 vias with 0.30 mm drills, including nine under U21. Leave every other hole and slot open.</desc>
+  <desc id="desc">Top view. Epoxy-fill, planarize and copper-cap all 140 vias with 0.30 mm drills, including nine under U21. Leave every other hole and slot open.</desc>
   <style>
     text {font-family:Arial,Helvetica,sans-serif;fill:#172e43}
     .heading {font-size:27px;font-weight:bold}
@@ -118,49 +118,48 @@
       <circle cx="112.8" cy="101.27" r="0.17"/>
       <circle cx="113.3" cy="103.27" r="0.17"/>
       <circle cx="113.36" cy="113.06" r="0.17"/>
+      <circle cx="113.43" cy="109.32" r="0.17"/>
       <circle cx="113.65" cy="101.65" r="0.17"/>
-      <circle cx="113.66" cy="108.49" r="0.17"/>
       <circle cx="113.8" cy="100.9" r="0.17"/>
-      <circle cx="114.35" cy="106.9" r="0.17"/>
       <circle cx="114.45" cy="103.15" r="0.17"/>
-      <circle cx="114.65" cy="109.63" r="0.17"/>
+      <circle cx="114.45" cy="109.32" r="0.17"/>
       <circle cx="114.65" cy="122.25" r="0.17"/>
       <circle cx="114.7" cy="98.8" r="0.17"/>
       <circle cx="114.735" cy="111.5625" r="0.17"/>
       <circle cx="114.735" cy="113.8375" r="0.17"/>
       <circle cx="114.8" cy="100.2" r="0.17"/>
-      <circle cx="116.58" cy="107.2" r="0.17"/>
-      <circle cx="116.58" cy="109.28" r="0.17"/>
+      <circle cx="115.175" cy="106.8" r="0.17"/>
+      <circle cx="115.175" cy="107.6" r="0.17"/>
       <circle cx="116.635" cy="113.8375" r="0.17"/>
       <circle cx="116.7" cy="101.65" r="0.17"/>
       <circle cx="116.75" cy="99.9" r="0.17"/>
       <circle cx="116.95" cy="122.35" r="0.17"/>
       <circle cx="117.75" cy="122.07" r="0.17"/>
       <circle cx="117.8" cy="99.85" r="0.17"/>
-      <circle cx="118.3" cy="96.8" r="0.17"/>
-      <circle cx="118.48" cy="107.2" r="0.17"/>
-      <circle cx="118.48" cy="109.28" r="0.17"/>
+      <circle cx="118.125" cy="107.1" r="0.17"/>
+      <circle cx="118.125" cy="107.95" r="0.17"/>
       <circle cx="118.5" cy="97.55" r="0.17"/>
+      <circle cx="118.5" cy="98.5" r="0.17"/>
       <circle cx="118.575" cy="119.525" r="0.17"/>
-      <circle cx="118.759999" cy="99.839999" r="0.17"/>
-      <circle cx="118.9" cy="102.05" r="0.17"/>
-      <circle cx="118.9" cy="103.95" r="0.17"/>
-      <circle cx="118.9" cy="105.24" r="0.17"/>
+      <circle cx="118.9" cy="102.2" r="0.17"/>
+      <circle cx="118.9" cy="104.1" r="0.17"/>
+      <circle cx="118.9" cy="105.38" r="0.17"/>
       <circle cx="119.15" cy="113.8375" r="0.17"/>
-      <circle cx="119.85" cy="102.05" r="0.17"/>
-      <circle cx="119.88" cy="105.24" r="0.17"/>
-      <circle cx="120.0375" cy="103" r="0.17"/>
-      <circle cx="120.325" cy="107.1" r="0.17"/>
-      <circle cx="120.325" cy="109.47" r="0.17"/>
+      <circle cx="119.85" cy="102.2" r="0.17"/>
+      <circle cx="119.88" cy="105.38" r="0.17"/>
+      <circle cx="120" cy="106.815" r="0.17"/>
+      <circle cx="120.0375" cy="103.15" r="0.17"/>
+      <circle cx="120.25" cy="109.765" r="0.17"/>
       <circle cx="120.725" cy="115.375" r="0.17"/>
       <circle cx="120.725" cy="119.525" r="0.17"/>
-      <circle cx="121.175" cy="103" r="0.17"/>
+      <circle cx="120.75" cy="106.815" r="0.17"/>
+      <circle cx="121.175" cy="103.15" r="0.17"/>
       <circle cx="121.42" cy="112.5225" r="0.17"/>
       <circle cx="122.5" cy="101.4" r="0.17"/>
-      <circle cx="123.275" cy="107.1" r="0.17"/>
-      <circle cx="123.275" cy="109.47" r="0.17"/>
-      <circle cx="123.63" cy="103.95" r="0.17"/>
-      <circle cx="123.63" cy="105.06" r="0.17"/>
+      <circle cx="122.64" cy="106.815" r="0.17"/>
+      <circle cx="122.64" cy="109.765" r="0.17"/>
+      <circle cx="123.63" cy="104.1" r="0.17"/>
+      <circle cx="123.63" cy="105.21" r="0.17"/>
     </g>
     <g class="open" id="PTH-350um">
       <circle cx="97.25" cy="101.98" r="0.175"/>
@@ -205,13 +204,13 @@
   <text x="201" y="496" class="small thermal">U21</text>
   <g transform="translate(710 144)">
     <text class="heading">Epoxy-fill and copper-cap</text>
-    <text y="34" class="note">Planarize all 141 vias before plating.</text>
+    <text y="34" class="note">Planarize all 140 vias before plating.</text>
     <circle cx="9" cy="84" r="8" class="thermal"/>
     <text x="31" y="91" class="count">9 x 0.30 mm thermal vias</text>
     <text x="31" y="120" class="note">U21 exposed pad 61, 3 x 3 array</text>
     <text x="31" y="146" class="note">Keep the capped pad surface flat.</text>
     <circle cx="9" cy="195" r="7" class="routing"/>
-    <text x="31" y="202" class="count">132 x 0.30 mm routing vias</text>
+    <text x="31" y="202" class="count">131 x 0.30 mm routing vias</text>
     <text x="31" y="231" class="note">Include all vias in pads.</text>
     <path d="M0 270H402" stroke="#bbcad4"/>
     <text y="321" class="heading">Leave open</text>
