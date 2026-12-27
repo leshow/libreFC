@@ -99,7 +99,9 @@ Check that C82453 is fitted at exactly six locations per board (C26, C27, C29, C
 
 ### Placement checks
 
-The JLCPCB toolkit adds each symbol's hidden `FT Rotation Offset` to its automatic correction. The angles below are in degrees. Check them after exporting, especially after plugin or part changes. Q1 uses the C20512 library orientation. Confirm every offset in the actual assembly preview before approval.
+KiCad and JLCPCB can define zero degrees differently for the same package. The JLCPCB toolkit adds the hidden `FT Rotation Offset` to its automatic correction. Positive offsets rotate counterclockwise and negative offsets rotate clockwise. PCBWay uses KiCad's placement angles directly.
+
+The JLCPCB placement file already includes the U6, U7 and U8 corrections from the assembly preview. Check pin 1 before applying any further rotation, especially after plugin or part changes. Q1 uses the C20512 library orientation. All angles below are in degrees.
 
 | Part | Side | FT offset | JLCPCB CPL | PCBWay CPL | Expected marking with USB-C at the top |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -112,9 +114,9 @@ The JLCPCB toolkit adds each symbol's hidden `FT Rotation Offset` to its automat
 | D1 | Front | 90 | 90 | 180 | Pin 1 lower right |
 | U3 | Front | 0 | 0 | 180 | Pin 1 lower right |
 | U4 | Front | 90 | 0 | 90 | Pin 1 lower left |
-| U6 | Front | 0 | 0 | 0 | Pin 1 upper left |
-| U7 | Front | 0 | 90 | -90 | Pin 1 upper right |
-| U8 | Front | 0 | 0 | 0 | Pin 1 upper left |
+| U6 | Front | -90 | 270 | 0 | Pin 1 upper left |
+| U7 | Front | 90 | 180 | -90 | Pin 1 upper right |
+| U8 | Front | -90 | 270 | 0 | Pin 1 upper left |
 | D3 | Front | 0 | 90 | 90 | Cathode at bottom |
 | D4 | Front | 0 | 270 | -90 | Cathode at top |
 | SW21 | Front | 0 | 0 | 0 | Terminals left and right |

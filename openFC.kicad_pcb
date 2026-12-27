@@ -3195,6 +3195,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9e040032-42b7-4fc4-84ed-80b462618d9c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/a945736e-a6f0-503c-b084-32a761b09b3c/b9803550-1cd0-5bba-8f30-215762ceddf0")
 		(sheetname "/Analog OSD/")
 		(sheetfile "osd.kicad_sch")
@@ -3977,6 +3989,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fa722d74-c15a-496b-a77d-0a4e800178cc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "90"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3102478-5136-447b-84c2-210a2f8dc65d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5967,6 +5991,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d596dd55-c67e-4cf4-a476-085113eff8dc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a1217d69-eed0-4162-87f5-0ef9b9063ec8")
 			(effects
 				(font
 					(size 1.27 1.27)
