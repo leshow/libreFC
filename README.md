@@ -87,6 +87,8 @@ If a part is unavailable, these are optional cart substitutions. Use the same pa
 
 For the red LED, keep R40 at 1 kOhm and verify the cathode lands on pad 1 in the placement preview.
 
+Fit U6 with [C2870968](https://jlcpcb.com/partdetail/SN74LVC1G3157DRYR/C2870968) (TI SN74LVC1G3157DRYR, USON-6). Check that pin 1 faces the upper left with USB-C at the top. The older DTBR package uses different pads.
+
 Fit C5 with [C883598](https://jlcpcb.com/partdetail/948963-GRM31CR61A107MEA8L/C883598) (Murata GRM31CR61A107MEA8L, 100 uF, 10 V, X5R, 1206) on the regulated 5 V output. Keep C1 and C2 at 4.7 uF, 50 V on VBAT.
 
 Use C307331 (100 nF, 50 V, X7R, 0402) for all 20 positions, including C3 and C4 in the BEC. Fit R3, R43, R44, R46, R56 and R59 with C25741 (100 kOhm, 1%, 0402).
@@ -336,9 +338,9 @@ Viewed from the top, the gyro +X axis points toward USB-C (forward), +Y toward t
 
 ## 3D models
 
-Open the board in KiCad and press `Alt+3` to see the assembled board. Keep [3dmodels](3dmodels) beside the project. KiCad resolves the following STEP files through `${KIPRJMOD}`.
+Open the board in KiCad and press `Alt+3` to see the assembled board. Keep [3dmodels](3dmodels) beside the project for local STEP files and install KiCad 10's 3D model library for standard packages.
 
-- U6 and D3/D4 use simplified package models for the [TI switch](3dmodels/TI_DTB0006A.step) and [clamp diodes](3dmodels/X3-DFN0603-2.step).
+- U6 uses the KiCad USON-6 1 x 1.45 mm model. D3 and D4 use the simplified [clamp diode model](3dmodels/X3-DFN0603-2.step).
 - U21 uses the same QFN-60 body as the RP2350A. The render uses [Raspberry Pi's RP2350A model](3dmodels/rpi_rp2350a.step) from the [RP2350A Minimal KiCad R4 design](https://pip.raspberrypi.com/categories/1214-rp2350). See the [Raspberry Pi license](LICENSE-Raspberry-Pi.txt).
 - J1 uses the [HRO TYPE-C-31-M-12 model](3dmodels/HRO_TYPE-C-31-M-12.step) from [Nabu Casa's Yellow 3D library](https://github.com/NabuCasa/yellow-3dshapes/blob/main/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step), originally from [ai03's Type-C library](https://github.com/ai03-2725/Type-C.pretty). The local USB-C footprint stores the rotation and offset for this model.
 - Q1 uses the included [SOT-523 STEP model](3dmodels/SOT-523.step) for [C20512](https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/3dc99d09648d4392979bbf6561129f61) from the [JLCEDA](https://lceda.cn/) / [EasyEDA Official Library](https://easyeda.com/). Leave the 3D model rotation at 0 degrees. The 180 degree adjustment applies only to the JLCPCB placement export.

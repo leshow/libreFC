@@ -707,7 +707,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "SN74LVC1G3157DTBR"
+	(symbol "SN74LVC1G3157DRYR"
 		(pin_names
 			(offset 0.762)
 		)
@@ -727,7 +727,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SN74LVC1G3157DTBR"
+		(property "Value" "SN74LVC1G3157DRYR"
 			(at 5.08 -12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -738,7 +738,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "openFC:TI_DTB0006A_0.8x1mm"
+		(property "Footprint" "openFC:TI_DRY0006A_1x1.45mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -760,7 +760,7 @@
 				)
 			)
 		)
-		(property "Description" "SPDT analog video switch, X2SON-6"
+		(property "Description" "SPDT analog video switch, USON-6"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -782,7 +782,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74LVC1G3157DTBR"
+		(property "MPN" "SN74LVC1G3157DRYR"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -793,7 +793,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2673087"
+		(property "LCSC" "C2870968"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -804,7 +804,7 @@
 				)
 			)
 		)
-		(symbol "SN74LVC1G3157DTBR_0_1"
+		(symbol "SN74LVC1G3157DRYR_0_1"
 			(rectangle
 				(start -11.43 11.43)
 				(end 11.43 -11.43)
@@ -817,7 +817,7 @@
 				)
 			)
 		)
-		(symbol "SN74LVC1G3157DTBR_1_1"
+		(symbol "SN74LVC1G3157DRYR_1_1"
 			(pin passive line
 				(at -15.24 -2.54 0)
 				(length 3.81)

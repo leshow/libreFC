@@ -33,7 +33,7 @@ U21,1,RP2354A,QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_BoardVias,,RP2354A,,smt,"RP235
 U3,1,TLV75533PDBVR,SOT-23-5,,TLV75533PDBVR,,smt,,C404027,Texas Instruments,package/gullwing,
 U4,1,MIC5319-3.3YD5,TSOT-23-5,,MIC5319-3.3YD5-TR,,smt,,C145388,Microchip,package/gullwing,90
 U5,1,ICM-42688-P,LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,,ICM-42688-P,,smt,,C1850418,TDK InvenSense,package/no_lead,
-U6,1,SN74LVC1G3157DTBR,TI_DTB0006A_0.8x1mm,,SN74LVC1G3157DTBR,,smt,"SPDT analog video switch, X2SON-6",C2673087,Texas Instruments,,
+U6,1,SN74LVC1G3157DRYR,TI_DRY0006A_1x1.45mm,,SN74LVC1G3157DRYR,,smt,"SPDT analog video switch, USON-6",C2870968,Texas Instruments,,
 U7,1,COS8051SOT,SOT-23-5,,COS8051SOT,,smt,"Video buffer, SOT-23-5",C7463385,COSINE,package/gullwing,
 U8,1,TLV7011DCKR,TI_DCK0005A_SC-70-5,,TLV7011DCKR,,smt,"Push-pull sync comparator, SC70-5",C193688,Texas Instruments,,
 X21,1,12MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,,ABM8-272-T3,,smt,"XTAL, SMT, 12 MHz, Fundamental, Ftol=30ppm, Fstab=30ppm, 10pF, 3.2x2.5mm",C20625731,Abracon,crystal_resonator_oscillator,

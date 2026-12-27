@@ -50,9 +50,3 @@
  (condition "A.Type == 'Track' && A.Width == 0.15mm && A.NetName == '/Analog OSD/*'")
  (constraint track_width (min 0.15mm))
  (constraint clearance (min 0.15mm)))
-(rule "U6 supply necks"
- (condition "A.Type == 'Track' && A.Width == 0.1mm && (A.NetName == '+3V3' || A.NetName == 'GND') && A.intersectsCourtyard('U6')")
- (constraint track_width (min 0.1mm)))
-(rule "U6 supply pad clearance"
- (condition "A.Type == 'Track' && A.Width == 0.1mm && B.Type == 'Pad' && B.Reference == 'U6'")
- (constraint clearance (min 0.15mm)))
