@@ -364,7 +364,7 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 140.97) (xy 27.94 156.21)
+			(xy 27.94 140.97) (xy 27.94 158.75)
 		)
 		(stroke
 			(width 0)
@@ -632,7 +632,7 @@
 		)
 		(uuid "4e41c8bc-cb1e-4b1b-9585-fae27360e9cc")
 	)
-(no_connect (at 175.26 140.97) (uuid "deff2ff2-a16f-4161-9bfa-427e84c8d577"))
+
 	(wire
 		(pts
 			(xy 214.63 208.28) (xy 209.55 208.28)
@@ -928,7 +928,7 @@
 		(uuid "81e18af0-b9c9-412d-9fa1-3fba4fb62e0f")
 	)
 (no_connect (at 243.84 146.05) (uuid "40225032-93ee-4de0-9ea7-d541a5b88101"))
-(no_connect (at 175.26 143.51) (uuid "ef00efbf-a42e-4768-8add-0d4ae3906778"))
+
 	(wire
 		(pts
 			(xy 205.74 29.21) (xy 217.17 29.21)
@@ -9644,299 +9644,170 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "RP2350_Reference:SW_Wurth_434133025816"
-	(pin_names
-		(offset 1.016)
-		(hide yes)
-	)
-	(exclude_from_sim no)
-	(in_bom yes)
-	(on_board yes)
-	(in_pos_files yes)
-	(duplicate_pin_numbers_are_jumpers no)
-	(property "Reference" "SW"
-		(at -6.35 3.81 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
+	(symbol "Switch:SW_Push"
+		(pin_numbers
+			(hide yes)
 		)
-	)
-	(property "Value" "434133025816"
-		(at -6.096 -4.064 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
 		)
-	)
-	(property "Footprint" "openFC:SW_Wurth_434133025816"
-		(at 0 5.08 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 1.27 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
-	)
-	(property "Datasheet" "https://www.we-online.com/components/products/datasheet/434133025816.pdf"
-		(at 0 5.08 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Value" "SW_Push"
+			(at 0 -1.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
-	)
-	(property "Description" "Tactile Pushbutton, SPST, N.O., 4.2x3.2x2.5mm"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Footprint" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
-	)
-	(property "RPi_status" "DNU"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Datasheet" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
-	)
-	(property "Manufacturer" "Wurth Elektronik"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
-	)
-	(property "MPN" "434133025816"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
-	)
-	(property "LCSC" "C5504987"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(symbol "SW_Push_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
 			)
-		)
-	)
-	(symbol "SW_Wurth_434133025816_0_1"
-		(polyline
-			(pts
-				(xy -3.81 0) (xy -2.54 0)
+			(polyline
+				(pts
+					(xy 0 1.27) (xy 0 3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
 			)
-			(stroke
-				(width 0)
-				(type default)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
 			)
-			(fill
-				(type none)
+			(polyline
+				(pts
+					(xy 2.54 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
 			)
-		)
-		(polyline
-			(pts
-				(xy -3.81 -2.54) (xy -3.81 0)
-			)
-			(stroke
-				(width 0)
-				(type default)
-			)
-			(fill
-				(type none)
-			)
-		)
-		(circle
-			(center -2.032 0)
-			(radius 0.508)
-			(stroke
-				(width 0)
-				(type default)
-			)
-			(fill
-				(type none)
-			)
-		)
-		(polyline
-			(pts
-				(xy -1.27 2.54) (xy 1.27 2.54)
-			)
-			(stroke
-				(width 0)
-				(type default)
-			)
-			(fill
-				(type none)
-			)
-		)
-		(polyline
-			(pts
-				(xy 0 1.27) (xy 0 2.54)
-			)
-			(stroke
-				(width 0)
-				(type default)
-			)
-			(fill
-				(type none)
-			)
-		)
-		(circle
-			(center 2.032 0)
-			(radius 0.508)
-			(stroke
-				(width 0)
-				(type default)
-			)
-			(fill
-				(type none)
-			)
-		)
-		(polyline
-			(pts
-				(xy 2.54 1.27) (xy -2.54 1.27)
-			)
-			(stroke
-				(width 0)
-				(type default)
-			)
-			(fill
-				(type none)
-			)
-		)
-		(polyline
-			(pts
-				(xy 3.81 0) (xy 2.54 0)
-			)
-			(stroke
-				(width 0)
-				(type default)
-			)
-			(fill
-				(type none)
-			)
-		)
-		(polyline
-			(pts
-				(xy 3.81 -2.54) (xy 3.81 0)
-			)
-			(stroke
-				(width 0)
-				(type default)
-			)
-			(fill
-				(type none)
-			)
-		)
-		(pin passive line
-			(at -6.35 0 0)
-			(length 2.54)
-			(name "1"
-				(effects
-					(font
-						(size 1.27 1.27)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
 					)
 				)
 			)
-			(number "1"
-				(effects
-					(font
-						(size 1.27 1.27)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
 					)
 				)
 			)
 		)
+		(embedded_fonts no)
 	)
-	(symbol "SW_Wurth_434133025816_1_1"
-		(pin passive line
-			(at -6.35 -2.54 0)
-			(length 2.54)
-			(name "2"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(number "2"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		)
-		(pin passive line
-			(at 6.35 0 180)
-			(length 2.54)
-			(name "3"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(number "3"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		)
-		(pin passive line
-			(at 6.35 -2.54 180)
-			(length 2.54)
-			(name "4"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(number "4"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		)
-	)
-	(embedded_fonts no)
-)
 	(symbol "power:PWR_FLAG"
 		(power global)
 		(pin_numbers
@@ -10089,7 +9960,7 @@
 (wire (pts (xy 323.85 172.72) (xy 354.33 172.72)) (stroke (width 0) (type default)) (uuid "59bfd601-1a33-472a-917e-9270d18348c9"))
 (label "DSHOT4" (at 323.85 172.72 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "4708e289-4047-44a2-9c72-555f707f9cf1"))
 	(symbol
-		(lib_id "RP2350_Reference:SW_Wurth_434133025816")
+		(lib_id "Switch:SW_Push")
 		(at 27.94 163.83 90)
 		(unit 1)
 		(body_style 1)
@@ -10111,7 +9982,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "434133025816"
+		(property "Value" "B3U-1000P"
 			(at 31.115 165.0999 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10122,7 +9993,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "openFC:SW_Wurth_434133025816"
+		(property "Footprint" "openFC:SW_Omron_B3U-1000P"
 			(at 22.86 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -10133,7 +10004,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/434133025816.pdf"
+		(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf"
 			(at 22.86 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -10144,7 +10015,7 @@
 				)
 			)
 		)
-		(property "Description" "Tactile Pushbutton, SPST, N.O., 4.2x3.2x2.5mm"
+		(property "Description" "Top-actuated tactile switch, SPST-NO, 3x2.5x1.6mm"
 			(at 27.94 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -10155,7 +10026,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Omron Electronics"
 			(at 27.94 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -10166,7 +10037,7 @@
 				)
 			)
 		)
-		(property "MPN" "434133025816"
+		(property "MPN" "B3U-1000P"
 			(at 27.94 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -10177,18 +10048,12 @@
 				)
 			)
 		)
-		(property "LCSC" "C5504987" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C231329" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "19a13cbb-09e3-4671-8fca-4deec4f37ffd")
 		)
 		(pin "2"
 			(uuid "01f2aed9-e58b-46b3-89ea-6523f211fa81")
-		)
-		(pin "3"
-			(uuid "a74dd636-31e4-4f6c-affb-d5b4e3e9d654")
-		)
-		(pin "4"
-			(uuid "05974c6a-1b65-4cb9-8604-e9e1df1cfa10")
 		)
 		(instances
 			(project "openFC"
@@ -10306,71 +10171,9 @@
 
 (wire (pts (xy 243.84 148.59) (xy 264.16 148.59)) (stroke (width 0) (type default)) (uuid "446bacc0-fce9-4e62-bf48-4b1fb66f56e6"))
 (hierarchical_label "VBAT_ADC" (shape input) (at 264.16 148.59 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cd61f813-0467-4165-a656-afdf323d7491"))
-	(junction
-		(at 27.94 171.45)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "63c52e69-618a-4668-b164-b549b6aba308")
-	)
-	(junction
-		(at 27.94 156.21)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "df5a10cd-54a8-45fd-bb7e-f9a24e8afb58")
-	)
 	(wire
 		(pts
-			(xy 27.94 156.21) (xy 27.94 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0d050ce4-fb9e-461d-89d4-c3930ef3e487")
-	)
-	(wire
-		(pts
-			(xy 30.48 156.21) (xy 27.94 156.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0de1d8ae-631b-4074-a0f8-a5c1ce0fe9ba")
-	)
-	(wire
-		(pts
-			(xy 30.48 157.48) (xy 30.48 156.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "11c6ae17-7aae-4422-89dc-6de6d5099f90")
-	)
-	(wire
-		(pts
-			(xy 27.94 170.18) (xy 27.94 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d848bb3-b19e-4077-8e0d-0b06973e09b5")
-	)
-	(wire
-		(pts
-			(xy 30.48 170.18) (xy 30.48 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2d9921d8-8498-4c14-a98f-7e7b00043635")
-	)
-	(wire
-		(pts
-			(xy 27.94 172.72) (xy 27.94 171.45)
+			(xy 27.94 172.72) (xy 27.94 168.91)
 		)
 		(stroke
 			(width 0)
@@ -10378,18 +10181,8 @@
 		)
 		(uuid "2df52633-0d84-4911-9e4f-e557695f90cb")
 	)
-	(wire
-		(pts
-			(xy 30.48 171.45) (xy 27.94 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e965cfb8-f86e-4eee-9437-7e36e114ba90")
-	)
 
-(no_connect (at 175.26 138.43) (uuid "9004cfdd-13fb-4ab6-b9ad-6a36cdcb55b1"))
+
 
 (wire (pts (xy 243.84 143.51) (xy 264.16 143.51)) (stroke (width 0) (type default)) (uuid "f92ffa83-1c85-471a-b454-47ef07727a53"))
 (hierarchical_label "VTX_CTRL" (shape output) (at 264.16 143.51 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3c2c4001-6812-4494-ada0-23cbb8edb724"))
@@ -10481,4 +10274,11 @@
 (wire (pts (xy 228.6 44.45) (xy 241.3 44.45)) (stroke (width 0) (type default)) (uuid "2459cb9f-6f98-479a-9da7-8fb62ad5add8"))
 (junction (at 237.49 29.21) (diameter 0) (color 0 0 0 0) (uuid "487f4caa-87ec-4d6f-a80d-c8bc24d1ac4c"))
 (junction (at 228.6 44.45) (diameter 0) (color 0 0 0 0) (uuid "373451d9-3f1e-4174-8337-1e2ea7f44e6d"))
+
+(wire (pts (xy 167.64 138.43) (xy 175.26 138.43)) (stroke (width 0) (type default)) (uuid "db3f29a3-c759-58f6-a883-8b855575f79e"))
+(hierarchical_label "OSD_W" (shape output) (at 167.64 138.43 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "544e1313-baac-592a-8db4-3c78bcfd603e"))
+(wire (pts (xy 167.64 140.97) (xy 175.26 140.97)) (stroke (width 0) (type default)) (uuid "45647f4c-13b0-5a28-a4c0-3fd9a79b8a4a"))
+(hierarchical_label "OSD_EN" (shape output) (at 167.64 140.97 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6a9bd14c-ad9c-5c3f-b346-c9bccce230f2"))
+(wire (pts (xy 167.64 143.51) (xy 175.26 143.51)) (stroke (width 0) (type default)) (uuid "033eea80-d595-563d-bc7c-d954a1d429b4"))
+(hierarchical_label "OSD_SYNC" (shape input) (at 167.64 143.51 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2a8dc9c0-205e-5b68-84c0-fa57862226dc"))
 )

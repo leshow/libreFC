@@ -1897,6 +1897,9 @@
 				(justify left top)
 			)
 		)
+(pin "OSD_W" output (at 99.06 111.76 90) (uuid "0f134e81-a047-5c72-9048-f458b393f62a") (effects (font (size 1.27 1.27)) (justify right)))
+(pin "OSD_EN" output (at 105.41 111.76 90) (uuid "ea3b7505-ba31-57d3-a4b0-4127f2e001f2") (effects (font (size 1.27 1.27)) (justify right)))
+(pin "OSD_SYNC" input (at 111.76 111.76 90) (uuid "3e76d96e-956e-5a17-9ac2-c3b986691031") (effects (font (size 1.27 1.27)) (justify right)))
 (pin "VBAT_ADC" input (at 88.9 143.51 180) (uuid "e635b5dc-01ae-4955-8a86-52f59b950f13") (effects (font (size 1.27 1.27)) (justify left)))
 		(pin "BEC_5V" input
 			(at 88.9 125.73 180)
@@ -2173,4 +2176,13 @@
 (wire (pts (xy 80.01 143.51) (xy 80.01 149.86)) (stroke (width 0) (type default)) (uuid "66a41c1f-9635-5e16-98bf-e6423d5b4fc8"))
 (junction (at 80.01 143.51) (diameter 0) (color 0 0 0 0) (uuid "474effcf-770a-5a11-9da2-3d30c310ec28"))
 (label "VBAT_DIV" (at 60.96 120.65 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "3bf31464-f4ea-5839-bf18-de1dba1f010d"))
+
+(sheet (at 82.55 44.45) (size 53.34 30.48) (stroke (width 0.1524) (type default)) (fill (color 0 0 0 0)) (uuid "a945736e-a6f0-503c-b084-32a761b09b3c")
+(property "Sheetname" "Analog OSD" (at 82.55 43.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+(property "Sheetfile" "osd.kicad_sch" (at 135.89 43.18 0) (effects (font (size 1.27 1.27)) (justify right bottom)))
+(pin "OSD_W" input (at 99.06 74.93 270) (uuid "a99e4ec9-d043-59e4-9b3a-51b39567a67e") (effects (font (size 1.27 1.27)) (justify left))) (pin "OSD_EN" input (at 105.41 74.93 270) (uuid "12387e06-7710-5c1a-bd5e-862676ba0158") (effects (font (size 1.27 1.27)) (justify left))) (pin "OSD_SYNC" output (at 111.76 74.93 270) (uuid "5edcd495-d6f5-509e-a76b-bcf74b543bcd") (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "openFC" (path "/b6e5cb49-34e4-42dd-add7-dd6884192c8d" (page "6")))))
+(wire (pts (xy 99.06 74.93) (xy 99.06 111.76)) (stroke (width 0) (type default)) (uuid "789ff952-b4b6-5436-8cc5-4e993c2e342f"))
+(wire (pts (xy 105.41 74.93) (xy 105.41 111.76)) (stroke (width 0) (type default)) (uuid "81791117-8de4-514e-b250-de309e749965"))
+(wire (pts (xy 111.76 74.93) (xy 111.76 111.76)) (stroke (width 0) (type default)) (uuid "c2115684-0b4c-5cb1-8d24-5ce2ddb33ff3"))
 )

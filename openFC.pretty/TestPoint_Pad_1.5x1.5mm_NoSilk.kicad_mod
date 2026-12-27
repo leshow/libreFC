@@ -56,8 +56,8 @@
 	(attr exclude_from_pos_files exclude_from_bom)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -1.25 -1.25)
-		(end -1.25 1.25)
+		(start -1 -1)
+		(end -1 1)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -66,8 +66,8 @@
 		(uuid "2beb51c9-8257-490e-b717-90d1b2d34780")
 	)
 	(fp_line
-		(start -1.25 -1.25)
-		(end 1.25 -1.25)
+		(start -1 -1)
+		(end 1 -1)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -76,8 +76,8 @@
 		(uuid "ebefda0f-69fc-4b39-8077-bc3fcb067056")
 	)
 	(fp_line
-		(start 1.25 1.25)
-		(end -1.25 1.25)
+		(start 1 1)
+		(end -1 1)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -86,8 +86,8 @@
 		(uuid "2fb6b5aa-1794-4765-8590-cab47cc44f71")
 	)
 	(fp_line
-		(start 1.25 1.25)
-		(end 1.25 -1.25)
+		(start 1 1)
+		(end 1 -1)
 		(stroke
 			(width 0.05)
 			(type solid)
