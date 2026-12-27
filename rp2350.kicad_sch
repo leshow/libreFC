@@ -5,7 +5,7 @@
 	(uuid "94683f5c-9cd9-448e-be96-9792537b5cb8")
 	(paper "A3")
 (title_block (title "openFC - RP2354A") (comment 1 "Adapted from Raspberry Pi RP2350A Minimal R4-S1 (MIT)"))
-	(text "SWD debug pads"
+	(text "SWD pads under USB-C (back)"
 		(exclude_from_sim no)
 		(at 321.31 191.77 0)
 		(effects
@@ -15,17 +15,6 @@
 			(justify left bottom)
 		)
 		(uuid "16f665e0-7524-43f5-97ef-5b36e17a76c0")
-	)
-	(text "RUN Button"
-		(exclude_from_sim no)
-		(at 259.842 203.708 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(justify left bottom)
-		)
-		(uuid "30cab685-24c7-4bd8-ac3d-cfc54f9f823f")
 	)
 	(text "BOOTSEL Button"
 		(exclude_from_sim no)
@@ -635,16 +624,6 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 215.9) (xy 281.94 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4d48904c-6984-4751-b670-a8f98eb17c47")
-	)
-	(wire
-		(pts
 			(xy 297.18 29.21) (xy 308.61 29.21)
 		)
 		(stroke
@@ -1052,16 +1031,7 @@
 		)
 		(uuid "9151243d-bf90-498b-9bcd-ce7098a44d40")
 	)
-	(wire
-		(pts
-			(xy 217.17 185.42) (xy 217.17 200.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "93d4a8c2-83e2-4e77-8c75-1dca6b6d3ce9")
-	)
+	(no_connect (at 217.17 185.42) (uuid "f5d9b836-fd6d-4be0-98df-eb1bdeea9640"))
 	(no_connect (at 200.66 121.92) (uuid "94340886-e5a6-4505-b84c-41429bdf3cd4"))
 	(wire
 		(pts
@@ -1483,16 +1453,6 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 215.9) (xy 289.56 217.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e94c6653-3e30-4833-b2f3-62ae5ee03cbc")
-	)
-	(wire
-		(pts
 			(xy 116.84 223.52) (xy 116.84 224.79)
 		)
 		(stroke
@@ -1712,16 +1672,6 @@
 		(uuid "19743f36-e9a6-4e99-a337-4623b7a936ee")
 	)
 
-	(label "RUN"
-		(at 247.65 215.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4e3bbf3a-4a52-4e18-8c2f-1c553750609c")
-	)
 	(label "QSPI_SS"
 		(at 187.96 107.95 270)
 		(effects
@@ -1961,16 +1911,6 @@
 			(justify left bottom)
 		)
 		(uuid "f8b22cda-2286-4617-9b75-91e4f94b1119")
-	)
-	(label "RUN"
-		(at 217.17 200.66 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fc2eff48-19f7-4126-9eba-8b742f2a3292")
 	)
 	(symbol
 		(lib_id "RP2350_Reference:Power")
@@ -3402,88 +3342,6 @@
 			)
 		)
 	(property "Manufacturer" "Samsung Electro-Mechanics" (at 228.6 36.83 0) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "CL05B104KB54PNC" (at 228.6 36.83 0) (hide yes) (effects (font (size 1.27 1.27))))(property "LCSC" "C307331" (at 228.6 36.83 0) (hide yes) (effects (font (size 1.27 1.27)))))
-	(symbol
-		(lib_id "RP2350_Reference:R_1k")
-		(at 279.4 215.9 90)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1baf75ce-b576-4e5b-a968-eae4e1150743")
-		(property "Reference" "R24"
-			(at 275.336 217.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 277.368 217.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "openFC:R_0402_1005Metric_NoSilk"
-			(at 279.4 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 279.4 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, 1k, 1%, M1005, 62.5mW"
-			(at 279.4 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5584006f-2336-4170-865b-a8205b3c7084")
-		)
-		(pin "2"
-			(uuid "e4c912ab-207f-49be-97fa-c6889a608880")
-		)
-		(instances
-			(project "openFC"
-				(path "/b6e5cb49-34e4-42dd-add7-dd6884192c8d/66e86261-9f0b-4adb-8b7b-f4517db0764b"
-					(reference "R24")
-					(unit 1)
-				)
-			)
-		)
-	(property "Manufacturer" "UNI-ROYAL" (at 279.4 215.9 0) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "0402WGF1001TCE" (at 279.4 215.9 0) (hide yes) (effects (font (size 1.27 1.27))))(property "LCSC" "C11702" (at 279.4 215.9 0) (hide yes) (effects (font (size 1.27 1.27)))))
 	(symbol
 		(lib_id "RP2350_Reference:GND")
 		(at 27.94 172.72 0)
@@ -5276,7 +5134,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "openFC:SWD_1x03_P1.27mm"
+		(property "Footprint" "openFC:SWD_1x03_P2.00mm"
 			(at 340.36 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -5298,7 +5156,7 @@
 				)
 			)
 		)
-		(property "Description" "Three plated SWD debug holes, 1.27 mm pitch"
+		(property "Description" "Three 1.5 mm square SWD pads, 2 mm pitch, underside of J1"
 			(at 340.36 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -6195,84 +6053,6 @@
 			(project "openFC"
 				(path "/b6e5cb49-34e4-42dd-add7-dd6884192c8d/66e86261-9f0b-4adb-8b7b-f4517db0764b"
 					(reference "#PWR141")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RP2350_Reference:GND")
-		(at 289.56 217.17 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f20187ba-bb64-46c4-87d8-045556e9b148")
-		(property "Reference" "#PWR115"
-			(at 289.56 223.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 289.56 221.107 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 289.56 217.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 289.56 217.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 289.56 217.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6d11327f-eb19-423f-897b-a97bddd52bcc")
-		)
-		(instances
-			(project "openFC"
-				(path "/b6e5cb49-34e4-42dd-add7-dd6884192c8d/66e86261-9f0b-4adb-8b7b-f4517db0764b"
-					(reference "#PWR115")
 					(unit 1)
 				)
 			)
@@ -10419,116 +10199,6 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "RP2350_Reference:SW_Wurth_434133025816")
-		(at 264.16 215.9 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "26839efe-c8ab-4be5-9701-e872d80818d7")
-		(property "Reference" "SW22"
-			(at 264.16 208.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "434133025816"
-			(at 264.16 210.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "openFC:SW_Wurth_434133025816"
-			(at 264.16 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/434133025816.pdf"
-			(at 264.16 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Tactile Pushbutton, SPST, N.O., 4.2x3.2x2.5mm"
-			(at 264.16 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Wurth Elektronik"
-			(at 264.16 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "434133025816"
-			(at 264.16 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C5504987" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(pin "1"
-			(uuid "2921d0ba-defc-4cd6-bf43-064b300f15ac")
-		)
-		(pin "2"
-			(uuid "60bc8042-9019-4595-8e44-d914b37edcf2")
-		)
-		(pin "4"
-			(uuid "f3c74a53-2ebc-428e-a09e-237f9ff37b9f")
-		)
-		(pin "3"
-			(uuid "36a42c89-4be3-4537-9e2e-818f4c85683b")
-		)
-		(instances
-			(project "openFC"
-				(path "/b6e5cb49-34e4-42dd-add7-dd6884192c8d/66e86261-9f0b-4adb-8b7b-f4517db0764b"
-					(reference "SW22")
-					(unit 1)
-				)
-			)
-		)
-	)
 (sheet (at 49.53 35.56) (size 50.8 38.1) (stroke (width 0.1524) (type default)) (fill (color 0 0 0 0)) (uuid "cb65737b-c4d2-49e0-be49-772f379f57ab") (property "Sheetname" "USB-C and logic power" (at 49.53 34.86 0) (effects (font (size 1.27 1.27)) (justify left bottom)))(property "Sheetfile" "usb_power.kicad_sch" (at 49.53 74.36 0) (effects (font (size 1.27 1.27)) (justify left top)))(pin "BEC_5V" input (at 49.53 48.26 180) (uuid "d49c1410-0637-4ef6-bb88-08acf5f58f0a") (effects (font (size 1.27 1.27)) (justify left)))(pin "USB_DP" bidirectional (at 100.33 43.18 0) (uuid "cac6644c-ffba-4c2d-a546-aac899f35d57") (effects (font (size 1.27 1.27)) (justify right)))(pin "USB_DM" bidirectional (at 100.33 50.8 0) (uuid "a167de51-ef4e-4fc0-a0e6-bd0430aa9418") (effects (font (size 1.27 1.27)) (justify right)))(pin "USB_PRESENT" output (at 100.33 58.42 0) (uuid "99343c35-b57b-4a83-a9cc-f2da320e66d4") (effects (font (size 1.27 1.27)) (justify right)))(pin "V3V3" output (at 100.33 66.04 0) (uuid "4daf03cf-8f63-4018-90a4-cfd23020565c") (effects (font (size 1.27 1.27)) (justify right)))(pin "SYS_IN" output (at 100.33 71.12 0) (uuid "f41ddf11-2d3e-4afc-8edb-4f0c74f0f7be") (effects (font (size 1.27 1.27)) (justify right)))
 (instances (project "openFC" (path "/b6e5cb49-34e4-42dd-add7-dd6884192c8d/66e86261-9f0b-4adb-8b7b-f4517db0764b" (page "4")))))
 (hierarchical_label "BEC_5V" (shape input) (at 24.13 48.26 180) (effects (font (size 1.27 1.27))) (uuid "feb8f627-4958-4a29-9ca0-4d65a561d14a"))
@@ -10637,12 +10307,6 @@
 (wire (pts (xy 243.84 148.59) (xy 264.16 148.59)) (stroke (width 0) (type default)) (uuid "446bacc0-fce9-4e62-bf48-4b1fb66f56e6"))
 (hierarchical_label "VBAT_ADC" (shape input) (at 264.16 148.59 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cd61f813-0467-4165-a656-afdf323d7491"))
 	(junction
-		(at 271.78 215.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "46149f69-7e9c-46af-bb3f-6512ba2f20c9")
-	)
-	(junction
 		(at 27.94 171.45)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -10653,22 +10317,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "df5a10cd-54a8-45fd-bb7e-f9a24e8afb58")
-	)
-	(junction
-		(at 256.54 215.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ff8f2085-8479-4cc9-8811-006cdf41a0aa")
-	)
-	(wire
-		(pts
-			(xy 256.54 215.9) (xy 247.65 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "01a4a045-d97b-40dc-b90e-ab9a111deb14")
 	)
 	(wire
 		(pts
@@ -10729,76 +10377,6 @@
 			(type default)
 		)
 		(uuid "2df52633-0d84-4911-9e4f-e557695f90cb")
-	)
-	(wire
-		(pts
-			(xy 271.78 215.9) (xy 276.86 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61fc1d03-3a6b-4341-927c-21f3bc08560b")
-	)
-	(wire
-		(pts
-			(xy 271.78 218.44) (xy 271.78 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "97112c82-366d-4b05-a6ef-93ad3fda5918")
-	)
-	(wire
-		(pts
-			(xy 270.51 218.44) (xy 271.78 218.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9be893ac-759b-497c-8481-f4d29a3845bd")
-	)
-	(wire
-		(pts
-			(xy 257.81 218.44) (xy 256.54 218.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a62bba7f-8c74-4567-a022-70690d517f8b")
-	)
-	(wire
-		(pts
-			(xy 257.81 215.9) (xy 256.54 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c02fb15a-49e0-49d1-bd57-09fdaf11cf82")
-	)
-	(wire
-		(pts
-			(xy 271.78 215.9) (xy 270.51 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cf768db1-fa0f-4cf3-a41f-be8d7a49d954")
-	)
-	(wire
-		(pts
-			(xy 256.54 218.44) (xy 256.54 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d342e539-6b20-4b34-9b91-5e67f726e340")
 	)
 	(wire
 		(pts
